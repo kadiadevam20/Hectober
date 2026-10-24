@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PathAware Phone Camera</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="camera">
+  <header class="topbar">
+    <h1>PathAware <span class="sub">Phone camera</span></h1>
+    <div class="badges" aria-label="Status">
+      <span id="badgeServer" class="badge" data-level="idle">Server: checking&hellip;</span>
+      <span id="badgeModel" class="badge" data-level="idle">Model: &ndash;</span>
+      <span id="badgeCamera" class="badge" data-level="idle">Camera: off</span>
+      <span id="badgeInference" class="badge" data-level="idle">Inference: &ndash;</span>
+    </div>
+  </header>
+
+  <div id="alert" class="alert hidden" role="alert"></div>
+
+  <main class="layout">
+    <section>
+      <div id="stage" class="stage">
+        <video id="video" playsinline muted autoplay></video>
+        <canvas id="overlay"></canvas>
+        <div id="placeholder" class="placeholder">Camera is off. Press Start Camera.</div>
+      </div>
+      <div class="controls">
+        <button id="btnStart" class="primary" type="button">Start Camera</button>
+        <button id="btnStop" type="button" disabled>Stop Camera</button>
+        <label class="toggle"><input id="voiceToggle" type="checkbox"> Voice feedback</label>
+      </div>
+      <p id="voiceNote" class="note hidden"></p>
+
+      <details class="settings">
+        <summary>Capture settings</summary>
+        <div class="row">
+          <label>Frames per second
+            <select id="fpsSelect">
+              <option value="0.5">0.5</option><option value="1">1</option><option value="2">2</option>
+              <option value="3">3</option><option value="5">5</option>
+            </select>
+          </label>
+          <label>Image width sent to laptop
+            <select id="widthSelect">
+              <option value="320">320 px</option><option value="480">480 px</option>
+              <option value="640">640 px</option><option value="960">960 px</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </section>
+
+    <section class="stack">
+      <div class="card">
+        <h2>Where objects appear</h2>
+        <div class="regions">
+          <div class="region left"><h3>Left</h3><ul id="list-left"></ul></div>
+          <div class="region center"><h3>Center</h3><ul id="list-center"></ul></div>
+          <div class="region right"><h3>Right</h3><ul id="list-right"></ul></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Description</h2>
+        <p id="emptyMsg" class="empty-msg">Waiting for the first result.</p>
+        <ul id="descriptions"></ul>
+      </div>
+    </section>
+  </main>
+
+  <p id="disclaimer" class="disclaimer">
+    Experimental aid. It cannot measure distance, can miss objects, and must not be used to decide that a path is
+    safe. Frames go only to your own laptop on your local network.
+  </p>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
