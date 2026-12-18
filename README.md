@@ -67,9 +67,7 @@ PathAware is an experimental computer vision project, not a certified mobility a
 
 A lack of detected objects does **not** mean that a path is clear. Do not rely on this project as a substitute for established mobility aids, personal assistance, or safe-navigation practices.
 
-## 🤝 Contributing
 
-Contributions, bug reports, documentation improvements, and ideas are welcome. Please describe proposed changes clearly and test them before submitting a pull request.
 
 ## 📄 License
 
